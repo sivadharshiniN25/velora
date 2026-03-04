@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //To print a output
+        console.log("Hi There")
+        document.write("In The Document<br>");
+
+        //To declare a variable- var | let | const
+        let age =10;
+        const pi=3.14;
+       
+        //reassigning a value to a variable and printing it
+        age=20;
+        console.log("age" + age);
+        document.write("The value of pi is\n  " + pi);
+
+
+        //data types
+        //string, number, boolean, null, undefined, object | symbol() bigint(long number)
+        let c;
+        console.log(c); //undefined
+        let d = null;
+        console.log(d); //null
+
+
+        //operators
+        //arithmetic operators +, -, *, /, %, **
+
+        let a = 10;
+        let b = 5;
+
+        console.log("Sum: ", (a+b));
+        document.write("<br>Subtraction: " + (a-b));
+        document.write("<br>Multiplication: " + (a*b));
+        document.write("<br>Division: " + (a/b));
+        document.write("<br>Modulus: " +(a%b));
+        document.write("<br>Exponentiation: " + (a**b));
+
+        //relational operators >, <, >=, <=, ==, ===(check the type also), !=(checks with the datatype), !==
+        let x = 10;
+        let y = 20;
+        document.write("<br>x>y:" + (x>y));
+        console.log("x<y:" + (x<y));
+        document.write("<br>x>=y:" + (x>=y));   
+        document.write("<br>x<=y:" + (x<=y));
+        document.write("<br>x==y:" + (x==y));
+        document.write("<br>x===y:" + (x===y));
+        document.write("<br>x!=y:" + (x!=y));
+        document.write("<br>x!==y:" + (x!==y));
+
+        //logical operators &&, ||, !
+        let p = 3;
+        let q = 2;
+
+        document.write("<br>p && q: " + ((p>0) && (q>0)));
+        document.write("<br>p || q: " + ((p==q) || (q>0)));  
+        document.write("<br>!p: " + (!(p>0)));
+        document.write("<br>!q: " + (!(q>0)));
+
+        //conditional statements - if, else if, else checking the value
+        if(p>q){
+            document.write("<br>p is greater than q");
+        }
+        else if(p<q){
+            document.write("<br>p is less than q");
+        }
+        else{
+            document.write("<br>p and q are equal");
+        }
+
+        //check if the given number is greater than 2
+        if(p>2){
+            console.log("true");
+        }
+        else{
+            console.log("false");
+        }
+
+        //[number 0
+        //string = ""
+        //boolean = false
+        //null]
+
+        //falsy values - not understandsing the logics, wrong input, wrong data type without understanding the constraints
+        let s=[]
+        if(s){
+            console.log("true");
+        }
+        else{
+            console.log("false");
+        }
+        //check the if the given number is greaterthan 0
+        let t = 3;
+        if(t>0){
+            document.write("<br>t is greater than 0");
+        }
+        else if(t<0){
+            document.write("<br>t is less tha 0");
+        }
+        else{
+            document.write("<br> t is equal to 0");
+        }
+
+        //LOOPING STATEMENTS - for, while, do while
+        //print the numbers from 1 to 10 in for loop
+        for(let i=1; i<=10; i++){
+            document.write("<br>"+i);
+        }
+
+        //Creating array and printing the elements in the array
+        let arr = [1, 2, 3, 4, 5];
+        for(let i=0; i<arr.length; i++){
+            document.write("<br>" + arr[i]);
+        }
+
+        let f = ["apple", "banana", "cherry"];
+        let i=0;
+        while(i<f.length){
+            document.write("<br>" + f[i]);
+            i++;
+        }
+
+        do{
+            document.write("<br>" + f[i]);
+            i++;
+        }while(i<f.length);//undefined because i is 3 and f.length is 3 so it will not execute the loop and it will print undefined
+
+        //creating an object and printing the values in the object
+        let person = {
+            name: "sivadharsini",
+            age: 25,
+            hobby: ["sleeping", "eating"],
+            parental_details: {
+                father: "abc",
+                mother: "def"
+            }
+        }
+            document.write("<br>" , person.name);
+            document.write("<br>"  , person.age);
+            document.write("<br>" , person.hobby[0]);
+            document.write("<br>" , person.hobby[1]);
+            document.write("<br>" , person.parental_details.father);
+            document.write("<br>" , person.parental_details.mother);
+
+        //functions - block of code that performs a specific task
+        function greet(name){
+            return "Hello " + name;
+        }
+        document.write("<br>" + greet("sivadharsini"));
+        
+        function add(a,b){
+            return a+b;
+        }
+        document.write("<br>" + add(5,10));
+
+        //function expression - function without a name
+        let sub = function(a,b){
+            return a-b;
+        }
+        console.log(sub(10,5)); 
+
+        //adding or combaining two strings using a function
+        function fullname(fname,lname){
+            return fname + lname;
+        }
+        console.log("Ms." + fullname("siva","dharshini"));
+
+        //arrow function 
+        let mul = (a,b) => {
+            return a*b;
+        }
+        console.log(mul(5,10));
+
+        //callback function - a function that is passed as an argument to another function and is executed after some operation is completed
+        let divide = (a,b) => {
+            return a/b;
+        }
+        function calc(callbackfunc, a, b){
+            console.log(callbackfunc(a,b));
+        }
+
+        calc(divide, 10, 5);
+        calc(sub, 10, 5);
+
+        //example
+        let he =(fname, lname) => {
+            return "Mr. " + fname + " " + lname;
+        }
+        let she = (fname, lname) => {
+            return "Ms. "+ fname + lname;
+        }
+        function name(callbackfunc, fname, lname){
+            document.write("<br>" + callbackfunc(fname, lname));
+        }
+        name(he, "siva", "kumar");
+        name(she, "priya", "dharshini");
+
+        //map - a method that creates a new array by calling a function for every array element
+        //filter - a method that creates a new array with all elements that pass the test implemented by the provided function
+        //reduce - a method that executes a reducer function on each element of the array, resulting in a single output value
+
+        let people = [
+            {id:1, name:"siva", age:15, gender: "male"},
+            {id:2, name:"priya", age:30, gender: "female"},
+            {id:3, name:"kumar", age:35, gender: "male"},
+            {id:4, name:"dharshini", age:40, gender: "female"},
+            {id:5, name:"riya", age:45, gender: "female"},
+            {id:6, name:"nila", age:50, gender: "female"},
+        ]
+
+        let modified_list = people.map((val) => {
+           val.name = "Dr." + val.name;
+            return val;
+        })
+        console.log(modified_list);
+
+        let modified_list1 = people.map((val) => {
+            val.age = val.age -1;
+            return val.age;
+        })
+        console.log(modified_list1);
+
+        let modified_list2 = people.map((val)=>{
+            if(val.gender === "male"){
+                console.log("Mr. " + val.name);
+            }
+            else{
+                console.log("Ms. " + val.name);
+            }
+        })
+
+        //filter
+        let filtered_people = people.filter((val) => val.gender === "female");
+        console.log(filtered_people);
+
+        let filtered_people1 = people.filter((val)=> val.age<18);
+        console.log(filtered_people1);
+
+        //reduce
+        let total = people.reduce((temp, val) => temp + val.age, 0);
+        console.log(total);
+
+        
+    </script>
+</body>
+</html>

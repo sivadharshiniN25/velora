@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <img id = "slider" src ="" alt ="Sunset_Images"/>
+        <button onclick="changepic()">Next</button>
+        <button onclick="previous()">Previous</button>
+    </div>
+    <script>
+        let imagecount = 0;
+        let images = [
+            "assets/Sunset image4.jpg",
+            "assets/sunset image 2.jpg",
+            "assets/sunset image1.avif",
+            "assets/sunset images3.jpg",
+        ]
+        document.getElementById("slider").setAttribute("src", images[imagecount]);
+        
+        function changepic(){
+            if(imagecount < images.length-1){
+                imagecount+=1;
+            }
+            document.getElementById("slider").setAttribute("src", images[imagecount]);
+            console.log("change pic");
+        }
+
+        function previous(){
+            if(imagecount < images.length +1){
+
+                imagecount-=1;
+
+            }
+            document.getElementById("slider").setAttribute("src", images[imagecount]);
+            console.log("previous");
+        }
+    </script>
+</body>
+</html>
+
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    div{
+        display: flex;
+        justify-content: space-between;
+        width: 30vw;
+        background-color: linear-gradient(to right bottom, #ffecd2 0%, #fcb69f 100%);
+    }
+    img{
+        width: 100%;
+        height: auto;
+    }
